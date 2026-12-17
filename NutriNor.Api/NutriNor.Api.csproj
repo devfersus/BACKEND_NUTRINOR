@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NutriNor.Compartido\NutriNor.Compartido.csproj" />
+    <ProjectReference Include="..\NutriNor.Contactos\NutriNor.Contactos.csproj" />
+    <ProjectReference Include="..\NutriNor.Bancos\NutriNor.Bancos.csproj" />
+    <ProjectReference Include="..\NutriNor.Inventario\NutriNor.Inventario.csproj" />
+    <ProjectReference Include="..\NutriNor.Almacen\NutriNor.Almacen.csproj" />
+    <ProjectReference Include="..\NutriNor.Produccion\NutriNor.Produccion.csproj" />
+    <ProjectReference Include="..\NutriNor.Ventas\NutriNor.Ventas.csproj" />
+    <ProjectReference Include="..\NutriNor.Caja\NutriNor.Caja.csproj" />
+    <ProjectReference Include="..\NutriNor.Compras\NutriNor.Compras.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+  </ItemGroup>
+
+</Project>

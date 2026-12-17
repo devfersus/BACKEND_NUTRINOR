@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Aplicacion/DTOs/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Dominio/Exceptions/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Dominio/Servicio/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Aplicacion/Ports/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Dominio/ValueObject/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Dominio/Ports/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Permiso_/Web/Dominio/Entidad/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Infraestructura/Adaptador/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Usuario_/Web/Infraestructura/Persistencia/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Login_/Web/Aplicacion/Ports/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/Permiso_/Web/Aplicacion/DTOs/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/**)",
+      "Read(//c/Users/Carlos Pinco/Pictures/MICKY-CURSOS/BACK_API_MICKY/BACK_API_MICKY/SEGURIDAD/**)",
+      "Bash(dotnet sln add:*)",
+      "Bash(dotnet add:*)",
+      "Bash(dotnet build:*)"
+    ]
+  }
+}

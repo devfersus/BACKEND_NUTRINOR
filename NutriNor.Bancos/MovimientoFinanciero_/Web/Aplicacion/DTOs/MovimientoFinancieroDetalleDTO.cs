@@ -1,0 +1,27 @@
+namespace NutriNor.Bancos.MovimientoFinanciero_.Web.Aplicacion.DTOs;
+
+public record MovimientoFinancieroDetalleDTO(
+    int       Id,
+    bool      EsIngreso,
+    int?      IdCuenta,
+    int       IdConcepto,
+    short     IdMetodoPago,
+    int       IdMoneda,
+    decimal   TipoCambio,
+    decimal   Monto,
+    DateTime  Fecha,
+    int?      IdCliente,
+    int?      IdProveedor,
+    string?   Glosa,
+    string?   Descripcion,
+    string?   TipoRecibo,
+    string?   NumeroRecibo,
+    int?      IdVenta,
+    int?      IdCompra,
+    int?      IdCaja,
+    int?      IdTransferencia,
+    int?      IdLetraCredito,
+    bool      Eliminado,
+    DateTime? FechaEliminacion,
+    DateTime  FechaRegistro,
+    int?      IdUsuario);

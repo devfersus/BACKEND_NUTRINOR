@@ -1,0 +1,15 @@
+<Solution>
+  <Project Path="NutriNor.Api/NutriNor.Api.csproj" />
+  <Project Path="NutriNor.Application/NutriNor.Application.csproj" />
+  <Project Path="NutriNor.Compartido/NutriNor.Compartido.csproj" />
+  <Project Path="NutriNor.Contactos/NutriNor.Contactos.csproj" />
+  <Project Path="NutriNor.Domain/NutriNor.Domain.csproj" />
+  <Project Path="NutriNor.Infrastructure/NutriNor.Infrastructure.csproj" />
+  <Project Path="NutriNor.Bancos/NutriNor.Bancos.csproj" />
+  <Project Path="NutriNor.Inventario/NutriNor.Inventario.csproj" />
+  <Project Path="NutriNor.Almacen/NutriNor.Almacen.csproj" />
+  <Project Path="NutriNor.Produccion/NutriNor.Produccion.csproj" />
+  <Project Path="NutriNor.Ventas/NutriNor.Ventas.csproj" />
+  <Project Path="NutriNor.Caja/NutriNor.Caja.csproj" />
+  <Project Path="NutriNor.Compras/NutriNor.Compras.csproj" />
+</Solution>
