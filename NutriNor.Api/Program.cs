@@ -64,7 +64,7 @@ builder.Services.AddMemoryCache();
 
 // ── Base de datos NutriNor ────────────────────────────────────────────────
 builder.Services.AgregarDbContextNutriNor(
-    builder.Configuration.GetConnectionString("NutriNorDb")!);
+    NormalizarCadenaConexion(builder.Configuration.GetConnectionString("NutriNorDb")!));
 
 // ── Módulos ──────────────────────────────────────────────────────────────
 builder.Services.AgregarAuth();
@@ -133,3 +133,29 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Acepta también la cadena en formato URL (postgresql://usuario:clave@host/base?sslmode=require),
+// que es la que entregan Neon, Render y otros proveedores.
+static string NormalizarCadenaConexion(string cadena)
+{
+    cadena = cadena.Trim().Trim('"', '\'');
+    if (!cadena.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) &&
+        !cadena.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
+        return cadena;
+
+    var uri = new Uri(cadena);
+    var credenciales = uri.UserInfo.Split(':', 2);
+    var b = new Npgsql.NpgsqlConnectionStringBuilder
+    {
+        Host = uri.Host,
+        Port = uri.Port > 0 ? uri.Port : 5432,
+        Database = Uri.UnescapeDataString(uri.AbsolutePath.TrimStart('/')),
+        Username = Uri.UnescapeDataString(credenciales[0]),
+        Password = credenciales.Length > 1 ? Uri.UnescapeDataString(credenciales[1]) : null,
+        SslMode = Npgsql.SslMode.Require,
+    };
+    var consulta = System.Web.HttpUtility.ParseQueryString(uri.Query);
+    if (string.Equals(consulta["channel_binding"], "require", StringComparison.OrdinalIgnoreCase))
+        b.ChannelBinding = Npgsql.ChannelBinding.Require;
+    return b.ConnectionString;
+}
