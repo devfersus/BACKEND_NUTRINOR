@@ -16,7 +16,7 @@ public class TipoProductoConfiguration : IEntityTypeConfiguration<TipoProducto>
                .IsRequired();
 
         builder.Property(x => x.Nombre)
-               .HasColumnName("nombre")
+               .HasColumnName("descripcion")
                .HasMaxLength(30)
                .IsRequired();
     }

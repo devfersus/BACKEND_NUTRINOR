@@ -20,7 +20,7 @@ public class VarianteValorConfiguration : IEntityTypeConfiguration<VarianteValor
                .IsRequired();
 
         builder.Property(x => x.Valor)
-               .HasColumnName("valor")
+               .HasColumnName("nombre")
                .HasMaxLength(40)
                .IsRequired();
 

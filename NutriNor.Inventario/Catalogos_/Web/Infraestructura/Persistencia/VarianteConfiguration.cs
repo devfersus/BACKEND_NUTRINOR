@@ -16,7 +16,7 @@ public class VarianteConfiguration : IEntityTypeConfiguration<Variante>
                .UseIdentityColumn();
 
         builder.Property(x => x.Nombre)
-               .HasColumnName("nombre")
+               .HasColumnName("descripcion")
                .HasMaxLength(40)
                .IsRequired();
 
