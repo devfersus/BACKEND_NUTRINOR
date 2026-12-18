@@ -10,4 +10,6 @@ public interface IDescuentoRepositorio
     Task<Descuento>                    ObtenerPorIdAsync(int id,               CancellationToken ct = default);
     Task                               AgregarAsync(Descuento descuento,       CancellationToken ct = default);
     Task                               ActualizarAsync(Descuento descuento,    CancellationToken ct = default);
+    Task<List<Descuento>> ListarTodosAsync(CancellationToken ct = default);
+    Task AgregarVariosAsync(List<Descuento> descuentos, CancellationToken ct = default);
 }

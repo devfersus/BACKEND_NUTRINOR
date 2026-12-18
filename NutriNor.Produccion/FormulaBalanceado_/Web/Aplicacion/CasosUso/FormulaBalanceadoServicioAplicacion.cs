@@ -1,3 +1,4 @@
+using NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.Ports;
 using NutriNor.Compartido.Comun;
 using NutriNor.Produccion.FormulaBalanceado_.Web.Aplicacion.DTOs;
 using NutriNor.Produccion.FormulaBalanceado_.Web.Aplicacion.Ports;
@@ -6,7 +7,7 @@ using NutriNor.Produccion.FormulaBalanceado_.Web.Dominio.Interface;
 
 namespace NutriNor.Produccion.FormulaBalanceado_.Web.Aplicacion.CasosUso;
 
-public class FormulaBalanceadoServicioAplicacion(IFormulaBalanceadoRepositorio repositorio) : IFormulaBalanceadoCasoUso
+public class FormulaBalanceadoServicioAplicacion(IFormulaBalanceadoRepositorio repositorio, IConversorUnidades conversor) : IFormulaBalanceadoCasoUso
 {
     public async Task<RespuestaPaginada<FormulaBalanceadoListadoDTO>> ListarAsync(FiltroPaginado filtro, CancellationToken ct = default)
     {
@@ -32,6 +33,7 @@ public class FormulaBalanceadoServicioAplicacion(IFormulaBalanceadoRepositorio r
 
     public async Task<int> RegistrarAsync(RegistrarFormulaBalanceadoDTO request, CancellationToken ct = default)
     {
+        await ValidarUnidadesAsync(request.Insumos.Select(i => (i.IdProducto, i.IdUnidadMedida)), ct);
         var formula = FormulaBalanceado.Registrar(request.Nombre, request.Descripcion, request.IdProducto);
 
         foreach (var ins in request.Insumos)
@@ -44,6 +46,7 @@ public class FormulaBalanceadoServicioAplicacion(IFormulaBalanceadoRepositorio r
 
     public async Task ActualizarAsync(int id, ActualizarFormulaBalanceadoDTO request, CancellationToken ct = default)
     {
+        await ValidarUnidadesAsync(request.Insumos.Select(i => (i.IdProducto, i.IdUnidadMedida)), ct);
         var formula = await repositorio.ObtenerPorIdAsync(id, ct);
         formula.Actualizar(request.Nombre, request.Descripcion, request.IdProducto);
 
@@ -67,6 +70,13 @@ public class FormulaBalanceadoServicioAplicacion(IFormulaBalanceadoRepositorio r
         var formula = await repositorio.ObtenerPorIdAsync(id, ct);
         formula.Activar();
         await repositorio.ActualizarAsync(formula, ct);
+    }
+
+    /// <summary>Sin equivalencia no se podría descontar el insumo al iniciar el lote: se avisa desde la fórmula.</summary>
+    private async Task ValidarUnidadesAsync(IEnumerable<(int IdProducto, int IdUnidad)> insumos, CancellationToken ct)
+    {
+        foreach (var (idProducto, idUnidad) in insumos)
+            await conversor.FactorAsync(idProducto, idUnidad, ct);
     }
 
     // ── Mapeos ────────────────────────────────────────────────────────────

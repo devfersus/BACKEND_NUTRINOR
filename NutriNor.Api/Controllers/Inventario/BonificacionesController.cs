@@ -3,13 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 using NutriNor.Compartido.Comun;
 using NutriNor.Inventario.Bonificacion_.Web.Aplicacion.DTOs;
 using NutriNor.Inventario.Bonificacion_.Web.Aplicacion.Ports;
+using NutriNor.Compartido.Importacion;
+using NutriNor.Inventario.Importacion_.Web.Aplicacion.DTOs;
+using NutriNor.Inventario.Importacion_.Web.Aplicacion.Ports;
 
 namespace NutriNor.Api.Controllers.Inventario;
 
 [ApiController]
 [Authorize]
 [Route("api/inventario/bonificaciones")]
-public class BonificacionesController(IBonificacionCasoUso casoUso) : ControllerBase
+public class BonificacionesController(IBonificacionCasoUso casoUso, IImportarInventarioCasoUso importador) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<RespuestaPaginada<BonificacionListadoDTO>>(StatusCodes.Status200OK)]
@@ -35,6 +38,12 @@ public class BonificacionesController(IBonificacionCasoUso casoUso) : Controller
         var id = await casoUso.RegistrarAsync(request, ct);
         return Created($"api/inventario/bonificaciones/{id}", new { id });
     }
+
+    /// <summary>Crea registros desde las filas de un Excel. Con soloValidar devuelve la vista previa sin guardar.</summary>
+    [HttpPost("importar")]
+    [ProducesResponseType<ResultadoImportacionDTO>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Importar([FromBody] ImportarDTO<FilaBonificacionDTO> request, CancellationToken ct)
+        => Ok(await importador.ImportarBonificacionesAsync(request, ct));
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Actualizar(int id, [FromBody] ActualizarBonificacionDTO request, CancellationToken ct)

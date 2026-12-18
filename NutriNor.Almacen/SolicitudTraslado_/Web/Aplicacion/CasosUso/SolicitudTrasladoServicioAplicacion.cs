@@ -12,6 +12,7 @@ namespace NutriNor.Almacen.SolicitudTraslado_.Web.Aplicacion.CasosUso;
 public class SolicitudTrasladoServicioAplicacion(
     ISolicitudTrasladoRepositorio repositorio,
     IMovimientoInventarioCasoUso  movimientoService,
+    IConversorUnidades            conversor,
     IFuncionesBd                  funcionesBd)
     : ISolicitudTrasladoCasoUso
 {
@@ -55,6 +56,8 @@ public class SolicitudTrasladoServicioAplicacion(
 
         foreach (var d in request.Detalles)
         {
+            // Sin equivalencia no se podría completar el traslado: se avisa desde el registro
+            await conversor.FactorAsync(d.IdProducto, d.IdUnidadMedida, ct);
             var detalle = DetalleSolicitudTraslado.Crear(
                 d.NumeroItem,
                 d.IdProducto,

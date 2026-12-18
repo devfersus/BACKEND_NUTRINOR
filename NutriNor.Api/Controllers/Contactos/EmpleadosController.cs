@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
+using NutriNor.Api.Extensiones;
 using NutriNor.Compartido.Comun;
 using NutriNor.Contactos.Empleado_.Web.Aplicacion.DTOs;
 using NutriNor.Contactos.Empleado_.Web.Aplicacion.Ports;
@@ -12,14 +14,27 @@ namespace NutriNor.Api.Controllers.Contactos;
 public class EmpleadosController(IEmpleadoCasoUso empleadoCasoUso) : ControllerBase
 {
     [HttpGet]
+    [PermiteVendedor]
     [ProducesResponseType<RespuestaPaginada<EmpleadoListadoDTO>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> Listar([FromQuery] FiltroPaginado filtro, CancellationToken ct)
-        => Ok(await empleadoCasoUso.ListarAsync(filtro, ct));
+    {
+        var pagina = await empleadoCasoUso.ListarAsync(filtro, ct);
+        return Ok(User.EsAdministrador() ? pagina : RespuestaPaginada<EmpleadoListadoDTO>.Crear(
+            pagina.Items.Select(SoloNombre).ToList(), pagina.Total, pagina.Pagina, pagina.TamanoPagina));
+    }
 
     [HttpGet("activos")]
+    [PermiteVendedor]
     [ProducesResponseType<List<EmpleadoListadoDTO>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> ListarActivos(CancellationToken ct)
-        => Ok(await empleadoCasoUso.ListarActivosAsync(ct));
+    {
+        var lista = await empleadoCasoUso.ListarActivosAsync(ct);
+        return Ok(User.EsAdministrador() ? lista : lista.Select(SoloNombre).ToList());
+    }
+
+    /// <summary>El vendedor solo necesita el nombre: no se envían documento, correo ni teléfono.</summary>
+    private static EmpleadoListadoDTO SoloNombre(EmpleadoListadoDTO e) =>
+        e with { NumeroDocumento = null, Correo = null, Telefono = null };
 
     [HttpGet("{id:int}")]
     [ProducesResponseType<EmpleadoDetalleDTO>(StatusCodes.Status200OK)]

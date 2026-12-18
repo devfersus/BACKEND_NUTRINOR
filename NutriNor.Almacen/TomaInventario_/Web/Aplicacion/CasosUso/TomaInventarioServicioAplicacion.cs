@@ -78,6 +78,27 @@ public class TomaInventarioServicioAplicacion(ITomaInventarioRepositorio reposit
         await repositorio.ActualizarAsync(toma, ct);
     }
 
+    /// <summary>Registra varios conteos; agrega a la toma los productos que no estaban.</summary>
+    public async Task RegistrarConteosAsync(int idToma, List<ConteoProductoDTO> conteos, CancellationToken ct = default)
+    {
+        var toma = await repositorio.ObtenerPorIdAsync(idToma, ct);
+        if (toma.Estado != "ABIERTA")
+            throw new TomaInventarioExcepcionDominio("La toma de inventario está cerrada: no se puede registrar el conteo.");
+        foreach (var c in conteos)
+        {
+            var detalle = toma.Detalles.FirstOrDefault(d => d.IdProducto == c.IdProducto);
+            if (detalle is null)
+            {
+                detalle = DetalleTomaInventario.Crear(idToma, c.IdProducto, c.StockSistema);
+                toma.AgregarDetalle(detalle);
+            }
+            if (detalle.Ajustado)
+                throw new TomaInventarioExcepcionDominio("Uno de los productos ya fue ajustado: no se puede cambiar su conteo.");
+            detalle.RegistrarConteo(c.StockContado);
+        }
+        await repositorio.ActualizarAsync(toma, ct);
+    }
+
     public async Task AjustarDetalleAsync(int idToma, int idDetalle, CancellationToken ct = default)
     {
         var toma = await repositorio.ObtenerPorIdAsync(idToma, ct);

@@ -11,6 +11,8 @@ using NutriNor.Inventario.Descuento_.Web.Aplicacion.CasosUso;
 using NutriNor.Inventario.Descuento_.Web.Aplicacion.Ports;
 using NutriNor.Inventario.Descuento_.Web.Dominio.Interface;
 using NutriNor.Inventario.Descuento_.Web.Infraestructura.Adaptador;
+using NutriNor.Inventario.Importacion_.Web.Aplicacion.CasosUso;
+using NutriNor.Inventario.Importacion_.Web.Aplicacion.Ports;
 using NutriNor.Inventario.Kardex_.Web.Aplicacion.CasosUso;
 using NutriNor.Inventario.Kardex_.Web.Aplicacion.Ports;
 using NutriNor.Inventario.Kardex_.Web.Dominio.Interface;
@@ -49,6 +51,9 @@ public static class DependenciasInventario
         // ── Bonificación ──────────────────────────────────────────────────
         services.AddScoped<IBonificacionRepositorio, BonificacionRepositorioEfCore>();
         services.AddScoped<IBonificacionCasoUso,     BonificacionServicioAplicacion>();
+
+        // ── Cargas desde Excel ────────────────────────────────────────────
+        services.AddScoped<IImportarInventarioCasoUso, ImportarInventarioServicioAplicacion>();
 
         return services;
     }

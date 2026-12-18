@@ -11,6 +11,7 @@ public interface ITomaInventarioCasoUso
     Task<int>                                   AbrirAsync(AbrirTomaInventarioDTO request, CancellationToken ct = default);
     Task                                        AgregarDetalleAsync(int idToma, AgregarDetalleTomaDTO request, CancellationToken ct = default);
     Task                                        RegistrarConteoAsync(int idToma, RegistrarConteoDTO request, CancellationToken ct = default);
+    Task RegistrarConteosAsync(int idToma, List<ConteoProductoDTO> conteos, CancellationToken ct = default);
     Task                                        AjustarDetalleAsync(int idToma, int idDetalle, CancellationToken ct = default);
     Task                                        CerrarAsync(int id, CancellationToken ct = default);
 }

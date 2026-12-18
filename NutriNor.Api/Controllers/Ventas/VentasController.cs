@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
 using NutriNor.Api.Extensiones;
 using NutriNor.Compartido.Comun;
 using NutriNor.Ventas.Venta_.Web.Aplicacion.DTOs;
@@ -9,6 +10,7 @@ namespace NutriNor.Api.Controllers.Ventas;
 
 [ApiController]
 [Authorize]
+[PermiteVendedor]
 [Route("api/ventas")]
 public class VentasController(IVentaCasoUso casoUso) : ControllerBase
 {

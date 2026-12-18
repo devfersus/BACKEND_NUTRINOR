@@ -1,15 +1,19 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.DTOs;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.Ports;
 using NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.DTOs;
 using NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.Ports;
+using NutriNor.Api.Extensiones;
 using NutriNor.Compartido.Comun;
+using NutriNor.Compartido.Importacion;
 
 namespace NutriNor.Api.Controllers.Almacen;
 
 [ApiController]
 [Authorize]
 [Route("api/almacen/movimientos")]
-public class MovimientosInventarioController(IMovimientoInventarioCasoUso casoUso) : ControllerBase
+public class MovimientosInventarioController(IMovimientoInventarioCasoUso casoUso, IImportarAlmacenCasoUso importador) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<RespuestaPaginada<MovimientoInventarioListadoDTO>>(StatusCodes.Status200OK)]
@@ -28,6 +32,12 @@ public class MovimientosInventarioController(IMovimientoInventarioCasoUso casoUs
         var id = await casoUso.RegistrarAsync(request, ct);
         return CreatedAtAction(nameof(ObtenerPorId), new { id }, new { id });
     }
+
+    /// <summary>Crea registros desde las filas de un Excel. Con soloValidar devuelve la vista previa sin guardar.</summary>
+    [HttpPost("importar")]
+    [ProducesResponseType<ResultadoImportacionDTO>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Importar([FromBody] ImportarDTO<FilaMovimientoDTO> request, CancellationToken ct)
+        => Ok(await importador.ImportarMovimientosAsync(request, User.IdUsuario(), ct));
 
     [HttpPatch("{id:int}/aplicar")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

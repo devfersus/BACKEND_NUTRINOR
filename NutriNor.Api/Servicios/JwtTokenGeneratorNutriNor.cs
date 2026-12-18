@@ -9,8 +9,9 @@ namespace NutriNor.Api.Servicios;
 public class JwtTokenGeneratorNutriNor(IConfiguration configuration) : IJwtTokenGenerator
 {
     public const string ClaimNombreUsuario = "nombre_usuario";
+    public const string ClaimPerfil        = "perfil";
 
-    public string GenerarToken(int idUsuario, string nombre, string nombreUsuario)
+    public string GenerarToken(int idUsuario, string nombre, string nombreUsuario, string perfil)
     {
         var jwtCfg = configuration.GetSection("Jwt");
         var key    = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtCfg["SecretKey"]!));
@@ -21,6 +22,7 @@ public class JwtTokenGeneratorNutriNor(IConfiguration configuration) : IJwtToken
             new(JwtRegisteredClaimNames.Sub,  idUsuario.ToString()),
             new(JwtRegisteredClaimNames.Name, nombre),
             new(ClaimNombreUsuario,            nombreUsuario),
+            new(ClaimPerfil,                   perfil),
             new(JwtRegisteredClaimNames.Jti,  Guid.NewGuid().ToString()),
             new(JwtRegisteredClaimNames.Iat,
                 DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(),

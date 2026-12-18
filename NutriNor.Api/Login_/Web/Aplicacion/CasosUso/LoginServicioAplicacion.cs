@@ -21,7 +21,7 @@ public class LoginServicioAplicacion(
         if (!usuario.Activo)
             throw new CredencialesInvalidasException();
 
-        var token         = tokenGenerator.GenerarToken(usuario.IdUsuario, usuario.Nombre, usuario.NombreUsuario);
+        var token         = tokenGenerator.GenerarToken(usuario.IdUsuario, usuario.Nombre, usuario.NombreUsuario, usuario.Perfil);
         var minutosExpira = int.Parse(configuration["Jwt:ExpirationMinutes"] ?? "60");
         await sesionCache.GuardarSesionAsync(usuario.IdUsuario, token, TimeSpan.FromMinutes(minutosExpira), ct);
 
@@ -36,7 +36,15 @@ public class LoginServicioAplicacion(
         var datos = await sesionCache.ObtenerDatosRefreshTokenAsync(refreshToken, ct)
                     ?? throw new CredencialesInvalidasException();
 
-        var token         = tokenGenerator.GenerarToken(datos.idUsuario, datos.nombre, datos.nombreUsuario);
+        // Se relee el usuario: si lo desactivaron o le cambiaron el perfil, se aplica al renovar
+        var usuario = await usuarioRepositorio.ObtenerPorIdAsync(datos.idUsuario, ct);
+        if (!usuario.Activo)
+        {
+            await sesionCache.EliminarRefreshTokenAsync(refreshToken, ct);
+            throw new CredencialesInvalidasException();
+        }
+
+        var token         = tokenGenerator.GenerarToken(usuario.IdUsuario, usuario.Nombre, usuario.NombreUsuario, usuario.Perfil);
         var minutosExpira = int.Parse(configuration["Jwt:ExpirationMinutes"] ?? "60");
         await sesionCache.GuardarSesionAsync(datos.idUsuario, token, TimeSpan.FromMinutes(minutosExpira), ct);
 

@@ -4,6 +4,8 @@ namespace NutriNor.Inventario.Catalogos_.Web.Dominio.Interface;
 
 public interface ICatalogoInventarioRepositorio
 {
+    Task AgregarVariosAsync<T>(List<T> registros, CancellationToken ct = default) where T : class;
+
     // ── UnidadSunat ──────────────────────────────────────────────────────
     Task<List<UnidadSunat>>  ListarUnidadesSunatAsync(CancellationToken ct = default);
 

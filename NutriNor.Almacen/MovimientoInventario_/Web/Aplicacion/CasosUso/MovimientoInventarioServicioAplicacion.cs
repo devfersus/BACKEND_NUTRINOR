@@ -7,7 +7,7 @@ using NutriNor.Compartido.Comun;
 
 namespace NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.CasosUso;
 
-public class MovimientoInventarioServicioAplicacion(IMovimientoInventarioRepositorio repositorio)
+public class MovimientoInventarioServicioAplicacion(IMovimientoInventarioRepositorio repositorio, IConversorUnidades conversor)
     : IMovimientoInventarioCasoUso
 {
     public async Task<MovimientoInventarioDetalleDTO> ObtenerPorIdAsync(int id, CancellationToken ct = default)
@@ -53,12 +53,14 @@ public class MovimientoInventarioServicioAplicacion(IMovimientoInventarioReposit
 
         foreach (var d in request.Detalles)
         {
+            // El stock se mueve por la cantidad base: se calcula aquí y no se confía en la que llega
+            var factor = await conversor.FactorAsync(d.IdProducto, d.IdUnidadMedida, ct);
             var detalle = DetalleMovimiento.Crear(
                 d.NumeroItem,
                 d.IdProducto,
                 d.IdUnidadMedida,
                 d.Cantidad,
-                d.CantidadBase,
+                d.Cantidad * factor,
                 d.CostoUnitario,
                 d.IdProductoLote);
             movimiento.AgregarDetalle(detalle);

@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
+using NutriNor.Api.Extensiones;
 using NutriNor.Bancos.CuentaFinanciera_.Web.Aplicacion.DTOs;
 using NutriNor.Bancos.CuentaFinanciera_.Web.Aplicacion.Ports;
 using NutriNor.Compartido.Comun;
@@ -17,9 +19,16 @@ public class CuentasFinancierasController(ICuentaFinancieraCasoUso casoUso) : Co
         => Ok(await casoUso.ListarAsync(filtro, ct));
 
     [HttpGet("activas")]
+    [PermiteVendedor]
     [ProducesResponseType<List<CuentaFinancieraListadoDTO>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> ListarActivas(CancellationToken ct)
-        => Ok(await casoUso.ListarActivasAsync(ct));
+    {
+        var cuentas = await casoUso.ListarActivasAsync(ct);
+        // El vendedor elige la cuenta al cobrar o abrir caja, pero no ve saldos ni números de cuenta
+        return Ok(User.EsAdministrador()
+            ? cuentas
+            : cuentas.Select(c => c with { SaldoActual = 0, NumeroCuenta = null }).ToList());
+    }
 
     [HttpGet("{id:int}")]
     [ProducesResponseType<CuentaFinancieraDetalleDTO>(StatusCodes.Status200OK)]

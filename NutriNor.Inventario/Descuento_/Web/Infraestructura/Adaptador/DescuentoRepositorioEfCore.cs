@@ -56,4 +56,19 @@ public class DescuentoRepositorioEfCore(NutriNorDbContext ctx) : IDescuentoRepos
         ctx.Set<Descuento>().Update(descuento);
         await ctx.SaveChangesAsync(ct);
     }
+
+    /// <summary>Incluye inactivos, con sus productos y categorías.</summary>
+    public async Task<List<Descuento>> ListarTodosAsync(CancellationToken ct = default) =>
+        await ctx.Set<Descuento>()
+                 .AsNoTracking()
+                 .Include(x => x.Productos)
+                 .Include(x => x.Categorias)
+                 .ToListAsync(ct);
+
+    /// <summary>Los guarda en una sola transacción: todos o ninguno.</summary>
+    public async Task AgregarVariosAsync(List<Descuento> descuentos, CancellationToken ct = default)
+    {
+        ctx.Set<Descuento>().AddRange(descuentos);
+        await ctx.SaveChangesAsync(ct);
+    }
 }

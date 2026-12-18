@@ -62,6 +62,17 @@ public class ProductoRepositorioEfCore(NutriNorDbContext ctx) : IProductoReposit
         await ctx.SaveChangesAsync(ct);
     }
 
+    /// <summary>Activos e inactivos.</summary>
+    public async Task<List<Producto>> ListarTodosAsync(CancellationToken ct = default) =>
+        await ctx.Set<Producto>().AsNoTracking().ToListAsync(ct);
+
+    /// <summary>Los guarda en una sola transacción: todos o ninguno.</summary>
+    public async Task AgregarVariosAsync(List<Producto> productos, CancellationToken ct = default)
+    {
+        ctx.Set<Producto>().AddRange(productos);
+        await ctx.SaveChangesAsync(ct);
+    }
+
     public async Task ActualizarAsync(Producto producto, CancellationToken ct = default)
     {
         ctx.Set<Producto>().Update(producto);

@@ -3,6 +3,8 @@ using NutriNor.Almacen.Catalogos_.Web.Aplicacion.CasosUso;
 using NutriNor.Almacen.Catalogos_.Web.Aplicacion.Ports;
 using NutriNor.Almacen.Catalogos_.Web.Dominio.Interface;
 using NutriNor.Almacen.Catalogos_.Web.Infraestructura.Adaptador;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.CasosUso;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.Ports;
 using NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.CasosUso;
 using NutriNor.Almacen.MovimientoInventario_.Web.Aplicacion.Ports;
 using NutriNor.Almacen.MovimientoInventario_.Web.Dominio.Interface;
@@ -32,6 +34,7 @@ public static class DependenciasAlmacen
 
         // ── Movimiento Inventario ─────────────────────────────────────────
         services.AddScoped<IMovimientoInventarioRepositorio, MovimientoInventarioRepositorioEfCore>();
+        services.AddScoped<IConversorUnidades,               ConversorUnidades>();
         services.AddScoped<IMovimientoInventarioCasoUso,     MovimientoInventarioServicioAplicacion>();
 
         // ── Solicitud Traslado ────────────────────────────────────────────
@@ -41,6 +44,9 @@ public static class DependenciasAlmacen
         // ── Toma Inventario ───────────────────────────────────────────────
         services.AddScoped<ITomaInventarioRepositorio, TomaInventarioRepositorioEfCore>();
         services.AddScoped<ITomaInventarioCasoUso,     TomaInventarioServicioAplicacion>();
+
+        // ── Carga desde Excel ─────────────────────────────────────────────
+        services.AddScoped<IImportarAlmacenCasoUso, ImportarAlmacenServicioAplicacion>();
 
         return services;
     }

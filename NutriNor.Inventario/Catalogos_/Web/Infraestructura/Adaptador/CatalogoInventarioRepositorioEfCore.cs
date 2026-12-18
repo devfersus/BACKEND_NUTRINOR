@@ -155,4 +155,11 @@ public class CatalogoInventarioRepositorioEfCore(NutriNorDbContext ctx) : ICatal
         ctx.Set<VarianteValor>().Remove(vv);
         await ctx.SaveChangesAsync(ct);
     }
+
+    /// <summary>Los guarda en una sola transacción: todos o ninguno.</summary>
+    public async Task AgregarVariosAsync<T>(List<T> registros, CancellationToken ct = default) where T : class
+    {
+        ctx.Set<T>().AddRange(registros);
+        await ctx.SaveChangesAsync(ct);
+    }
 }

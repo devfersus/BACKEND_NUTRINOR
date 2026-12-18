@@ -9,7 +9,9 @@ public interface IProductoRepositorio
     Task<Producto>                    ObtenerPorIdAsync(int id,                              CancellationToken ct = default);
     Task<RespuestaPaginada<Producto>> ListarAsync(FiltroPaginado filtro,                     CancellationToken ct = default);
     Task<List<Producto>>              ListarActivosAsync(                                    CancellationToken ct = default);
+    Task<List<Producto>>              ListarTodosAsync(                                      CancellationToken ct = default);
     Task                              AgregarAsync(Producto producto,                        CancellationToken ct = default);
+    Task                              AgregarVariosAsync(List<Producto> productos,           CancellationToken ct = default);
     Task                              ActualizarAsync(Producto producto,                     CancellationToken ct = default);
     Task<bool>                        ExisteCodigoBarraAsync(string codigo, int? excluirId,  CancellationToken ct = default);
     Task<bool>                        ExisteCodigoInternoAsync(string codigo, int? excluirId, CancellationToken ct = default);

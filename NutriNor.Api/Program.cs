@@ -129,6 +129,7 @@ if (!app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseMiddleware<TokenCacheValidationMiddleware>();
 app.UseAuthorization();
+app.UseMiddleware<PermisosPerfilMiddleware>();
 
 app.MapControllers();
 

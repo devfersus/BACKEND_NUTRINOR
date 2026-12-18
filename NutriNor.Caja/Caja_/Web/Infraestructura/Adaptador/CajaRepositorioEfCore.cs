@@ -20,9 +20,12 @@ public class CajaRepositorioEfCore(NutriNorDbContext ctx) : ICajaRepositorio
                  .Include(c => c.CambiosMonto)
                  .FirstOrDefaultAsync(c => c.IdUsuario == idUsuario && c.Estado == "ABIERTA", ct);
 
-    public async Task<RespuestaPaginada<Dominio.Entidad.Caja>> ListarAsync(FiltroPaginado filtro, CancellationToken ct = default)
+    public async Task<RespuestaPaginada<Dominio.Entidad.Caja>> ListarAsync(FiltroPaginado filtro, int? soloDelUsuario, CancellationToken ct = default)
     {
         var query = ctx.Set<Dominio.Entidad.Caja>().AsNoTracking();
+
+        if (soloDelUsuario is not null)
+            query = query.Where(c => c.IdUsuario == soloDelUsuario);
 
         if (!string.IsNullOrWhiteSpace(filtro.Busqueda))
         {

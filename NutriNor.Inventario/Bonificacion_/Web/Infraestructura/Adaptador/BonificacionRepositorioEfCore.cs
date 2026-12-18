@@ -93,4 +93,19 @@ public class BonificacionRepositorioEfCore(NutriNorDbContext ctx) : IBonificacio
         ctx.Set<Bonificacion>().Update(bonificacion);
         await ctx.SaveChangesAsync(ct);
     }
+
+    /// <summary>Incluye inactivos, con sus productos y categorías.</summary>
+    public async Task<List<Bonificacion>> ListarTodasAsync(CancellationToken ct = default) =>
+        await ctx.Set<Bonificacion>()
+                 .AsNoTracking()
+                 .Include(x => x.Productos)
+                 .Include(x => x.Categorias)
+                 .ToListAsync(ct);
+
+    /// <summary>Los guarda en una sola transacción: todos o ninguno.</summary>
+    public async Task AgregarVariosAsync(List<Bonificacion> bonificaciones, CancellationToken ct = default)
+    {
+        ctx.Set<Bonificacion>().AddRange(bonificaciones);
+        await ctx.SaveChangesAsync(ct);
+    }
 }

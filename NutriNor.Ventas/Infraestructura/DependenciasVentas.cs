@@ -7,6 +7,10 @@ using NutriNor.Ventas.Proforma_.Web.Aplicacion.CasosUso;
 using NutriNor.Ventas.Proforma_.Web.Aplicacion.Ports;
 using NutriNor.Ventas.Proforma_.Web.Dominio.Interface;
 using NutriNor.Ventas.Proforma_.Web.Infraestructura.Adaptador;
+using NutriNor.Ventas.Reporte_.Web.Aplicacion.CasosUso;
+using NutriNor.Ventas.Reporte_.Web.Aplicacion.Ports;
+using NutriNor.Ventas.Reporte_.Web.Dominio.Interface;
+using NutriNor.Ventas.Reporte_.Web.Infraestructura.Adaptador;
 using NutriNor.Ventas.Venta_.Web.Aplicacion.CasosUso;
 using NutriNor.Ventas.Venta_.Web.Aplicacion.Ports;
 using NutriNor.Ventas.Venta_.Web.Dominio.Interface;
@@ -33,6 +37,10 @@ public static class DependenciasVentas
         // ── Proforma ──────────────────────────────────────────────────────
         services.AddScoped<IProformaRepositorio, ProformaRepositorioEfCore>();
         services.AddScoped<IProformaCasoUso,     ProformaServicioAplicacion>();
+
+        // ── Reportes ──────────────────────────────────────────────────────
+        services.AddScoped<IReporteRepositorio, ReporteRepositorioSql>();
+        services.AddScoped<IReporteCasoUso,     ReporteServicioAplicacion>();
 
         return services;
     }

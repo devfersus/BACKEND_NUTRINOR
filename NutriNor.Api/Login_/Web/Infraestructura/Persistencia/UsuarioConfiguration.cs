@@ -33,5 +33,10 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.Property(u => u.Activo)
                .HasColumnName("activo")
                .IsRequired();
+
+        builder.Property(u => u.Perfil)
+               .HasColumnName("perfil")
+               .HasMaxLength(20)
+               .IsRequired();
     }
 }

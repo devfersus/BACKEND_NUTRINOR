@@ -11,6 +11,7 @@ public class Usuario
     public string NombreUsuario { get; private set; } = default!;
     public int?   IdEmpleado    { get; private set; }
     public bool   Activo        { get; private set; }
+    public string Perfil        { get; private set; } = Perfiles.Vendedor;
 
     private Usuario() { }
 }

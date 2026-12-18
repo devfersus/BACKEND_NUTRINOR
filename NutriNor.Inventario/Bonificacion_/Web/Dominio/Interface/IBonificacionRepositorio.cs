@@ -12,4 +12,6 @@ public interface IBonificacionRepositorio
     Task<Bonificacion>                   ObtenerPorIdAsync(int id,                    CancellationToken ct = default);
     Task                                 AgregarAsync(Bonificacion bonificacion,      CancellationToken ct = default);
     Task                                 ActualizarAsync(Bonificacion bonificacion,   CancellationToken ct = default);
+    Task<List<Bonificacion>> ListarTodasAsync(CancellationToken ct = default);
+    Task AgregarVariosAsync(List<Bonificacion> bonificaciones, CancellationToken ct = default);
 }

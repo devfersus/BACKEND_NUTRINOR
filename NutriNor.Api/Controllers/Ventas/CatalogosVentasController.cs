@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
 using NutriNor.Ventas.Catalogos_.Web.Aplicacion.Ports;
 
 namespace NutriNor.Api.Controllers.Ventas;
 
 [ApiController]
 [Authorize]
+[PermiteVendedor]
 [Route("api/ventas/catalogos")]
 public class CatalogosVentasController(ICatalogosVentasCasoUso casoUso) : ControllerBase
 {

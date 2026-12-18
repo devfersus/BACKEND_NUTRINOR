@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
 using NutriNor.Api.Servicios;
 using NutriNor.Inventario.Catalogos_.Web.Aplicacion.Ports;
 using NutriNor.Inventario.Producto_.Web.Aplicacion.Ports;
@@ -13,6 +14,7 @@ namespace NutriNor.Api.Controllers.Ventas;
 /// </summary>
 [ApiController]
 [Authorize]
+[PermiteVendedor]
 [Route("api/ventas")]
 public class TicketController(
     IVentaCasoUso             ventaCasoUso,

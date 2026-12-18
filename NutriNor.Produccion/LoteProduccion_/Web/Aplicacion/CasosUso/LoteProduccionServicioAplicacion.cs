@@ -306,7 +306,7 @@ public class LoteProduccionServicioAplicacion(
                     IdProducto:    mp.IdProducto,
                     IdUnidadMedida: mp.IdUnidadMedida,
                     Cantidad:      mp.CantidadPlanificada,
-                    CantidadBase:  mp.CantidadPlanificada, // Ajustar si se requiere conversión
+                    CantidadBase:  mp.CantidadPlanificada, // RegistrarAsync la convierte a la unidad del producto
                     CostoUnitario: mp.CostoUnitario,
                     IdProductoLote: null))
                 .ToList();

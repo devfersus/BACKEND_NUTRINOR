@@ -1,15 +1,21 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.DTOs;
+using NutriNor.Almacen.Importacion_.Web.Aplicacion.Ports;
 using NutriNor.Almacen.SolicitudTraslado_.Web.Aplicacion.DTOs;
 using NutriNor.Almacen.SolicitudTraslado_.Web.Aplicacion.Ports;
+using NutriNor.Api.Extensiones;
 using NutriNor.Compartido.Comun;
+using NutriNor.Compartido.Importacion;
 
 namespace NutriNor.Api.Controllers.Almacen;
 
 [ApiController]
 [Authorize]
+[PermiteVendedor]
 [Route("api/almacen/solicitudes-traslado")]
-public class SolicitudesTrasladoController(ISolicitudTrasladoCasoUso casoUso) : ControllerBase
+public class SolicitudesTrasladoController(ISolicitudTrasladoCasoUso casoUso, IImportarAlmacenCasoUso importador) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<RespuestaPaginada<SolicitudTrasladoListadoDTO>>(StatusCodes.Status200OK)]
@@ -26,6 +32,12 @@ public class SolicitudesTrasladoController(ISolicitudTrasladoCasoUso casoUso) : 
         var id = await casoUso.RegistrarAsync(request, ct);
         return CreatedAtAction(nameof(ObtenerPorId), new { id }, new { id });
     }
+
+    /// <summary>Crea registros desde las filas de un Excel. Con soloValidar devuelve la vista previa sin guardar.</summary>
+    [HttpPost("importar")]
+    [ProducesResponseType<ResultadoImportacionDTO>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Importar([FromBody] ImportarDTO<FilaSolicitudTrasladoDTO> request, CancellationToken ct)
+        => Ok(await importador.ImportarSolicitudesAsync(request, User.IdUsuario(), ct));
 
     [HttpPatch("{id:int}/aprobar")]
     public async Task<IActionResult> Aprobar(int id, [FromBody] AprobarSolicitudTrasladoDTO request, CancellationToken ct)

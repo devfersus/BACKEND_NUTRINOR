@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
 using NutriNor.Bancos.Catalogos_.Web.Aplicacion.DTOs;
 using NutriNor.Bancos.Catalogos_.Web.Aplicacion.Ports;
 
@@ -19,6 +20,7 @@ public class CatalogoBancosController(ICatalogoBancosCasoUso casoUso) : Controll
         => Ok(await casoUso.ListarTiposCuentaAsync(ct));
 
     [HttpGet("metodos-pago")]
+    [PermiteVendedor]
     public async Task<IActionResult> ObtenerMetodosPago(CancellationToken ct)
         => Ok(await casoUso.ListarMetodosPagoAsync(ct: ct));
 

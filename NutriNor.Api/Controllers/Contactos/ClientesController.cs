@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Middleware;
 using NutriNor.Compartido.Comun;
 using NutriNor.Contactos.Cliente_.Web.Aplicacion.DTOs;
 using NutriNor.Contactos.Cliente_.Web.Aplicacion.Ports;
@@ -17,6 +18,7 @@ public class ClientesController(IClienteCasoUso clienteCasoUso) : ControllerBase
         => Ok(await clienteCasoUso.ListarAsync(filtro, ct));
 
     [HttpGet("activos")]
+    [PermiteVendedor]
     [ProducesResponseType<List<ClienteListadoDTO>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> ListarActivos(CancellationToken ct)
         => Ok(await clienteCasoUso.ListarActivosAsync(ct));

@@ -9,10 +9,16 @@ namespace NutriNor.Caja.Caja_.Web.Aplicacion.CasosUso;
 
 public class CajaServicioAplicacion(ICajaRepositorio cajaRepositorio, IFuncionesBd funcionesBd) : ICajaCasoUso
 {
-    public async Task<CajaDetalleDTO> ObtenerPorIdAsync(int id, CancellationToken ct = default)
+    public async Task<CajaDetalleDTO> ObtenerPorIdAsync(int id, int? soloDelUsuario, CancellationToken ct = default)
+        => ToDetalleDTO(await ObtenerCajaPermitidaAsync(id, soloDelUsuario, ct));
+
+    /// <summary>404 si no existe o si es de otro usuario y solo se permiten las propias.</summary>
+    private async Task<Dominio.Entidad.Caja> ObtenerCajaPermitidaAsync(int id, int? soloDelUsuario, CancellationToken ct)
     {
         var caja = await cajaRepositorio.ObtenerPorIdAsync(id, ct);
-        return ToDetalleDTO(caja);
+        return soloDelUsuario is null || caja.IdUsuario == soloDelUsuario
+            ? caja
+            : throw new CajaNoEncontradaException(id);
     }
 
     public async Task<CajaDetalleDTO?> ObtenerCajaAbiertaAsync(int idUsuario, CancellationToken ct = default)
@@ -21,9 +27,9 @@ public class CajaServicioAplicacion(ICajaRepositorio cajaRepositorio, IFunciones
         return caja is null ? null : ToDetalleDTO(caja);
     }
 
-    public async Task<RespuestaPaginada<CajaListadoDTO>> ListarAsync(FiltroPaginado filtro, CancellationToken ct = default)
+    public async Task<RespuestaPaginada<CajaListadoDTO>> ListarAsync(FiltroPaginado filtro, int? soloDelUsuario, CancellationToken ct = default)
     {
-        var pagina = await cajaRepositorio.ListarAsync(filtro, ct);
+        var pagina = await cajaRepositorio.ListarAsync(filtro, soloDelUsuario, ct);
         return RespuestaPaginada<CajaListadoDTO>.Crear(
             pagina.Items.Select(ToListadoDTO).ToList(),
             pagina.Total,
@@ -52,15 +58,15 @@ public class CajaServicioAplicacion(ICajaRepositorio cajaRepositorio, IFunciones
         return id;
     }
 
-    public async Task<decimal> ObtenerEfectivoAsync(int id, CancellationToken ct = default)
+    public async Task<decimal> ObtenerEfectivoAsync(int id, int? soloDelUsuario, CancellationToken ct = default)
     {
-        await cajaRepositorio.ObtenerPorIdAsync(id, ct);   // 404 si no existe
+        await ObtenerCajaPermitidaAsync(id, soloDelUsuario, ct);   // 404 si no existe
         return await funcionesBd.EscalarAsync<decimal>($"SELECT fn_caja_efectivo({id}) AS \"Value\"", ct);
     }
 
-    public async Task<decimal> CerrarAsync(int id, CerrarCajaDTO request, CancellationToken ct = default)
+    public async Task<decimal> CerrarAsync(int id, CerrarCajaDTO request, int? soloDelUsuario, CancellationToken ct = default)
     {
-        var caja = await cajaRepositorio.ObtenerPorIdAsync(id, ct);
+        var caja = await ObtenerCajaPermitidaAsync(id, soloDelUsuario, ct);
         if (caja.Estado != "ABIERTA")
             throw new CajaExcepcionDominio($"La caja {id} ya está cerrada.");
         if (request.MontoContado < 0)

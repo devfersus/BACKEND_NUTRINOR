@@ -37,7 +37,7 @@ public class MovimientoFinancieroRepositorioEfCore(NutriNorDbContext ctx) : IMov
             ("fecha",  true)  => query.OrderByDescending(m => m.Fecha),
             ("monto",  false) => query.OrderBy(m => m.Monto),
             ("monto",  true)  => query.OrderByDescending(m => m.Monto),
-            _                 => query.OrderByDescending(m => m.Fecha)
+            _                 => query.OrderByDescending(m => m.Fecha).ThenByDescending(m => m.Id) // el Id evita repetir u omitir filas entre páginas
         };
 
         var total = await query.CountAsync(ct);

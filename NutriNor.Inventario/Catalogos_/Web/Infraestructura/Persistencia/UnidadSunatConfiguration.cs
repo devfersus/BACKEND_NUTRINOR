@@ -12,9 +12,8 @@ public class UnidadSunatConfiguration : IEntityTypeConfiguration<UnidadSunat>
 
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id)
-               .HasColumnName("id_unidad_sunat")
-               .HasColumnType("char(3)")
-               .HasMaxLength(3)
+               .HasColumnName("codigo")   // KGM, NIU...: es lo que guarda unidad_medida.codigo_sunat
+               .HasMaxLength(5)
                .IsRequired();
 
         builder.Property(x => x.Descripcion)

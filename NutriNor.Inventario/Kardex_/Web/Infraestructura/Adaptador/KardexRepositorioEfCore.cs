@@ -19,7 +19,7 @@ public class KardexRepositorioEfCore(NutriNorDbContext ctx) : IKardexRepositorio
 
         var total = await query.CountAsync(ct);
         var items = await query
-            .OrderByDescending(k => k.FechaHora)
+            .OrderByDescending(k => k.FechaHora).ThenByDescending(k => k.Id) // el Id evita repetir u omitir filas entre páginas
             .Skip(filtro.Saltar)
             .Take(filtro.TamanoPagina)
             .ToListAsync(ct);
