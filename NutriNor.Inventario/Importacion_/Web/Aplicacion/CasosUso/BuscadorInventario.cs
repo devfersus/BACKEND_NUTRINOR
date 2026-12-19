@@ -14,6 +14,13 @@ internal static class BuscadorInventario
         return categoria;
     }
 
+    public static Almacen? BuscarAlmacen(List<Almacen> activos, string nombre, List<string> errores)
+    {
+        var almacen = activos.FirstOrDefault(a => Igual(a.Nombre, nombre));
+        if (almacen is null) errores.Add($"No existe el almacén {nombre}");
+        return almacen;
+    }
+
     /// <summary>Busca por código interno, código de barras o descripción. Si calza con varios, se pide aclarar.</summary>
     public static Producto? BuscarProducto(List<Producto> activos, string texto, List<string> errores)
     {

@@ -73,6 +73,7 @@ public class ImportarInventarioServicioAplicacion(
     {
         var categorias = await catalogos.ListarCategoriasAsync(true, ct);
         var unidades   = await catalogos.ListarUnidadesMedidaAsync(true, ct);
+        var almacenes  = await catalogos.ListarAlmacenesAsync(true, ct);
         var existentes = await productos.ListarTodosAsync(ct);
 
         // El código de barras es único incluso entre los inactivos; lo demás, solo entre activos
@@ -96,6 +97,7 @@ public class ImportarInventarioServicioAplicacion(
             var venta       = Numero(f.PrecioVenta, "el precio de venta", true, errores);
             var compra      = Numero(f.PrecioCompra, "el precio de compra", false, errores);
             var stockMinimo = Numero(f.StockMinimo, "el stock mínimo", false, errores);
+            var almacen     = Limpiar(f.Almacen) is { } a ? BuscarAlmacen(almacenes, a, errores) : null;
             if (existente is null)
             {
                 codigos.Revisar(codigo, f.Fila, errores);
@@ -107,7 +109,7 @@ public class ImportarInventarioServicioAplicacion(
             return new Lectura<Producto>(descripcion,
                 existente is null ? null : YaRegistrado(existente.Descripcion, existente.FechaEliminacion is null),
                 () => Producto.Registrar(descripcion!, 1, categoria?.Id, idUnidad, barra, codigo, null,
-                    venta, compra, 0, stockMinimo, null, 1, false));
+                    venta, compra, 0, stockMinimo, null, 1, false, almacen?.Id));
         }, nuevos => productos.AgregarVariosAsync(nuevos, ct));
     }
 

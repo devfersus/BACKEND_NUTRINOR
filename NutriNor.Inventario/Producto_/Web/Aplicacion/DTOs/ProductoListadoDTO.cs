@@ -11,4 +11,5 @@ public record ProductoListadoDTO(
     decimal  PrecioVenta,
     decimal  PrecioCompra,
     decimal  CostoPromedio,
-    bool     Activo);
+    bool     Activo,
+    int?     IdAlmacen);

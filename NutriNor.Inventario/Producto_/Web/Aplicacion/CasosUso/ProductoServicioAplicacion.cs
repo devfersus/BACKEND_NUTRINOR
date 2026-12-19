@@ -48,7 +48,8 @@ public class ProductoServicioAplicacion(IProductoRepositorio productoRepositorio
             r.StockMinimo,
             r.StockMaximo,
             r.IdTipoImpuestoVenta,
-            r.AfectoIcbper);
+            r.AfectoIcbper,
+            r.IdAlmacen);
 
         await productoRepositorio.AgregarAsync(producto, ct);
         return producto.Id;
@@ -80,7 +81,8 @@ public class ProductoServicioAplicacion(IProductoRepositorio productoRepositorio
             r.StockMinimo,
             r.StockMaximo,
             r.IdTipoImpuestoVenta,
-            r.AfectoIcbper);
+            r.AfectoIcbper,
+            r.IdAlmacen);
 
         await productoRepositorio.ActualizarAsync(producto, ct);
     }
@@ -250,7 +252,7 @@ public class ProductoServicioAplicacion(IProductoRepositorio productoRepositorio
     // ── Mapeos privados ──────────────────────────────────────────────────
     private static ProductoListadoDTO ToListadoDTO(Producto p) =>
         new(p.Id, p.Descripcion, p.IdTipoProducto, p.IdCategoria, p.IdUnidadMedida,
-            p.CodigoBarra, p.CodigoInterno, p.PrecioVenta, p.PrecioCompra, p.CostoPromedio, p.Activo);
+            p.CodigoBarra, p.CodigoInterno, p.PrecioVenta, p.PrecioCompra, p.CostoPromedio, p.Activo, p.IdAlmacen);
 
     private static ProductoDetalleDTO ToDetalleDTO(Producto p) =>
         new(p.Id,
@@ -278,7 +280,8 @@ public class ProductoServicioAplicacion(IProductoRepositorio productoRepositorio
             p.PreciosUnidad.Select(x => new ProductoPrecioUnidadDTO(x.Id, x.IdProducto, x.IdUnidadMedida, x.Factor, x.PrecioVenta)).ToList(),
             p.PreciosAlmacen.Select(x => new ProductoPrecioAlmacenDTO(x.Id, x.IdProducto, x.IdAlmacen, x.PrecioVenta)).ToList(),
             p.Componentes.Select(x => new ProductoComponenteDTO(x.Id, x.IdProducto, x.IdComponente, x.Cantidad)).ToList(),
-            p.VarianteValores.Select(x => new ProductoVarianteValorDTO(x.Id, x.IdProducto, x.IdVarianteValor)).ToList());
+            p.VarianteValores.Select(x => new ProductoVarianteValorDTO(x.Id, x.IdProducto, x.IdVarianteValor)).ToList(),
+            p.IdAlmacen);
 
     private static ProductoLoteDTO ToLoteDTO(ProductoLote l) =>
         new(l.Id, l.IdProducto, l.IdAlmacen, l.CodigoLote, l.FechaVencimiento, l.Cantidad, l.Activo);

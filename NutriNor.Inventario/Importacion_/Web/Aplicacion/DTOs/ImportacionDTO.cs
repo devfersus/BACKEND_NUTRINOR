@@ -11,7 +11,8 @@ public record FilaProductoDTO(
     string? Unidad,
     string? PrecioVenta,
     string? PrecioCompra,
-    string? StockMinimo) : IFilaImportada;
+    string? StockMinimo,
+    string? Almacen = null) : IFilaImportada;
 
 public record FilaCategoriaDTO(int Fila, string? Descripcion) : IFilaImportada;
 

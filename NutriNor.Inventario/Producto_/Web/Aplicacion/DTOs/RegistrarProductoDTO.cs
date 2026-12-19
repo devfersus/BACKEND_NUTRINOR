@@ -14,4 +14,5 @@ public record RegistrarProductoDTO(
     decimal  StockMinimo,
     decimal? StockMaximo,
     short    IdTipoImpuestoVenta,
-    bool     AfectoIcbper);
+    bool     AfectoIcbper,
+    int?     IdAlmacen = null);

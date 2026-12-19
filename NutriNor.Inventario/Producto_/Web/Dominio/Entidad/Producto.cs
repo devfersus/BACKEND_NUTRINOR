@@ -12,6 +12,8 @@ public class Producto
     public short    IdTipoProducto        { get; private set; } = 1;
     public int?     IdCategoria           { get; private set; }
     public int      IdUnidadMedida        { get; private set; }
+    /// <summary>Almacén habitual: se propone en las operaciones, no limita dónde hay stock.</summary>
+    public int?     IdAlmacen             { get; private set; }
     public string?  CodigoBarra           { get; private set; }
     public string?  CodigoInterno         { get; private set; }
     public string?  IdUnidadSunat         { get; private set; }
@@ -54,7 +56,8 @@ public class Producto
         decimal  stockMinimo,
         decimal? stockMaximo,
         short    idTipoImpuestoVenta,
-        bool     afectoIcbper)
+        bool     afectoIcbper,
+        int?     idAlmacen)
     {
         ValidarDescripcion(descripcion);
         ValidarPrecios(precioVenta, precioCompra);
@@ -76,6 +79,7 @@ public class Producto
             StockMaximo         = stockMaximo,
             IdTipoImpuestoVenta = idTipoImpuestoVenta,
             AfectoIcbper        = afectoIcbper,
+            IdAlmacen           = idAlmacen,
             FechaRegistro       = DateTime.Now
         };
     }
@@ -94,7 +98,8 @@ public class Producto
         decimal  stockMinimo,
         decimal? stockMaximo,
         short    idTipoImpuestoVenta,
-        bool     afectoIcbper)
+        bool     afectoIcbper,
+        int?     idAlmacen)
     {
         ValidarDescripcion(descripcion);
         ValidarPrecios(precioVenta, precioCompra);
@@ -113,6 +118,7 @@ public class Producto
         StockMaximo         = stockMaximo;
         IdTipoImpuestoVenta = idTipoImpuestoVenta;
         AfectoIcbper        = afectoIcbper;
+        IdAlmacen           = idAlmacen;
     }
 
     public void ActualizarCostoPromedio(decimal nuevoCosto)

@@ -31,6 +31,9 @@ public class ProductoConfiguration : IEntityTypeConfiguration<Producto>
                .HasColumnName("id_unidad_medida")
                .IsRequired();
 
+        builder.Property(x => x.IdAlmacen)
+               .HasColumnName("id_almacen");
+
         builder.Property(x => x.CodigoBarra)
                .HasColumnName("codigo_barras")
                .HasMaxLength(20);

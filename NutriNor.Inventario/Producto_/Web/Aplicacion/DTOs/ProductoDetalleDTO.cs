@@ -26,4 +26,5 @@ public record ProductoDetalleDTO(
     List<ProductoPrecioUnidadDTO> PreciosUnidad,
     List<ProductoPrecioAlmacenDTO> PreciosAlmacen,
     List<ProductoComponenteDTO>   Componentes,
-    List<ProductoVarianteValorDTO> VarianteValores);
+    List<ProductoVarianteValorDTO> VarianteValores,
+    int?     IdAlmacen);
