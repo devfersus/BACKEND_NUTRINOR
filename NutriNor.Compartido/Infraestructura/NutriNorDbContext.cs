@@ -8,8 +8,14 @@ namespace NutriNor.Compartido.Infraestructura;
 /// El esquema ya existe: NO generar migraciones que modifiquen tablas existentes.
 /// Los módulos registran sus entidades mediante IEntityTypeConfiguration separadas.
 /// </summary>
-public class NutriNorDbContext(DbContextOptions<NutriNorDbContext> options) : DbContext(options)
+public class NutriNorDbContext : DbContext
 {
+    public NutriNorDbContext(DbContextOptions<NutriNorDbContext> options) : base(options)
+    {
+        // Todo guardado va en una transacción: ahí se informa el usuario para la auditoría
+        Database.AutoTransactionBehavior = AutoTransactionBehavior.Always;
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Aplica las configuraciones Fluent de todos los ensamblados NutriNor cargados.

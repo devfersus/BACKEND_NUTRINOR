@@ -38,5 +38,14 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                .HasColumnName("perfil")
                .HasMaxLength(20)
                .IsRequired();
+
+        builder.Property(u => u.ClaveHash)
+               .HasColumnName("clave_hash")
+               .HasMaxLength(100);
+
+        // Sin valor por omisión en el modelo: se envía siempre, también cuando es false
+        builder.Property(u => u.ClaveTemporal)
+               .HasColumnName("clave_temporal")
+               .IsRequired();
     }
 }

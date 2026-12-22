@@ -13,9 +13,11 @@ public static class DependenciasCompartido
         this IServiceCollection services,
         string connectionString)
     {
-        services.AddDbContext<NutriNorDbContext>(opt =>
+        services.AddSingleton<AuditoriaInterceptor>();
+        services.AddDbContext<NutriNorDbContext>((sp, opt) =>
             opt.UseNpgsql(connectionString)
-               .UseSnakeCaseNamingConvention());
+               .UseSnakeCaseNamingConvention()
+               .AddInterceptors(sp.GetRequiredService<AuditoriaInterceptor>()));
 
         services.AddScoped<NutriNor.Compartido.Comun.IFuncionesBd, FuncionesBdEfCore>();
 

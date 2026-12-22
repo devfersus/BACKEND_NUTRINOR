@@ -36,23 +36,22 @@ public class MemoryCacheTokenCache(IMemoryCache cache) : ITokenCache
     public Task GuardarRefreshTokenAsync(
         string refreshToken,
         int    idUsuario,
-        string nombre,
-        string nombreUsuario,
+        string? claveHash,
         CancellationToken ct = default)
     {
-        var datos = new DatosRefreshToken(idUsuario, nombre, nombreUsuario);
+        var datos = new DatosRefreshToken(idUsuario, claveHash);
         cache.Set(ClaveRefresh(refreshToken), datos,
             new MemoryCacheEntryOptions { AbsoluteExpirationRelativeToNow = TimeSpan.FromDays(30) });
         return Task.CompletedTask;
     }
 
-    public Task<(int idUsuario, string nombre, string nombreUsuario)?> ObtenerDatosRefreshTokenAsync(
+    public Task<(int idUsuario, string? claveHash)?> ObtenerDatosRefreshTokenAsync(
         string refreshToken, CancellationToken ct = default)
     {
         if (cache.TryGetValue<DatosRefreshToken>(ClaveRefresh(refreshToken), out var datos) && datos is not null)
-            return Task.FromResult<(int, string, string)?>((datos.IdUsuario, datos.Nombre, datos.NombreUsuario));
+            return Task.FromResult<(int, string?)?>((datos.IdUsuario, datos.ClaveHash));
 
-        return Task.FromResult<(int, string, string)?>(null);
+        return Task.FromResult<(int, string?)?>(null);
     }
 
     public Task EliminarRefreshTokenAsync(string refreshToken, CancellationToken ct = default)
@@ -61,5 +60,5 @@ public class MemoryCacheTokenCache(IMemoryCache cache) : ITokenCache
         return Task.CompletedTask;
     }
 
-    private record DatosRefreshToken(int IdUsuario, string Nombre, string NombreUsuario);
+    private record DatosRefreshToken(int IdUsuario, string? ClaveHash);
 }

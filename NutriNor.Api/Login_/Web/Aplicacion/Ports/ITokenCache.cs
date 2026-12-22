@@ -8,7 +8,7 @@ public interface ITokenCache
     Task EliminarSesionAsync(int idUsuario, CancellationToken ct = default);
 
     // Refresh token (rotación automática en cada uso, TTL 30 días)
-    Task GuardarRefreshTokenAsync(string refreshToken, int idUsuario, string nombre, string nombreUsuario, CancellationToken ct = default);
-    Task<(int idUsuario, string nombre, string nombreUsuario)?> ObtenerDatosRefreshTokenAsync(string refreshToken, CancellationToken ct = default);
+    Task GuardarRefreshTokenAsync(string refreshToken, int idUsuario, string? claveHash, CancellationToken ct = default);
+    Task<(int idUsuario, string? claveHash)?> ObtenerDatosRefreshTokenAsync(string refreshToken, CancellationToken ct = default);
     Task EliminarRefreshTokenAsync(string refreshToken, CancellationToken ct = default);
 }

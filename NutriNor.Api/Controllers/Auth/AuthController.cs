@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NutriNor.Api.Extensiones;
 using NutriNor.Api.Login_.Web.Aplicacion.DTOs;
 using NutriNor.Api.Login_.Web.Aplicacion.Ports;
+using NutriNor.Api.Middleware;
 
 namespace NutriNor.Api.Controllers.Auth;
 
@@ -8,13 +11,14 @@ namespace NutriNor.Api.Controllers.Auth;
 [Route("api/auth")]
 public class AuthController(ILoginCasoUso loginCasoUso) : ControllerBase
 {
-    /// <summary>Inicia sesión. Envía solo el nombre_usuario (sin contraseña).</summary>
+    /// <summary>Inicia sesión con usuario y contraseña.</summary>
     [HttpPost("login")]
     [ProducesResponseType<LoginResponseDTO>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Login([FromBody] LoginRequestDTO request, CancellationToken ct)
     {
         var sesion = await loginCasoUso.LoginAsync(request, ct);
+        if (sesion is null) return Ok(new LoginResponseDTO(null, DebeCambiarClave: true));
         EstablecerCookieRefreshToken(sesion.RefreshToken);
         return Ok(new LoginResponseDTO(sesion.Token));
     }
@@ -30,6 +34,18 @@ public class AuthController(ILoginCasoUso loginCasoUso) : ControllerBase
             return Unauthorized();
 
         var sesion = await loginCasoUso.RefrescarAsync(refreshToken, ct);
+        EstablecerCookieRefreshToken(sesion.RefreshToken);
+        return Ok(new LoginResponseDTO(sesion.Token));
+    }
+
+    /// <summary>El usuario cambia su propia contraseña. Devuelve el token de la sesión renovada.</summary>
+    [HttpPost("clave")]
+    [Authorize]
+    [PermiteVendedor]
+    [ProducesResponseType<LoginResponseDTO>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> CambiarClave([FromBody] CambiarClaveDTO request, CancellationToken ct)
+    {
+        var sesion = await loginCasoUso.CambiarClaveAsync(User.IdUsuario()!.Value, request, ct);
         EstablecerCookieRefreshToken(sesion.RefreshToken);
         return Ok(new LoginResponseDTO(sesion.Token));
     }
